@@ -1,0 +1,45 @@
+target:
+  env_name: demoblaze re-test
+  base_url: https://demoblaze.com/
+  allowed_origins:
+    - https://demoblaze.com
+  hash_routing: false
+  ignore_url_patterns:
+    - /logout
+    - \.(pdf|zip|csv|xlsx|docx)(\?|$)
+  path_param_patterns:
+    - ^/brand_products/[^/]+$
+    - ^/product_details/\d+$
+roles:
+  - name: guest
+    auth: none
+    seed_urls: []
+  - name: admin
+    auth: form
+    login_url: https://demoblaze.com/
+    credentials_env:
+      email: APPMAP_ADMIN_EMAIL
+      password: APPMAP_ADMIN_PASSWORD
+    login_selectors:
+      email: null
+      password: null
+      submit: null
+    success:
+      url_not_matches: /login
+    seed_urls: []
+limits:
+  max_depth: 5
+  max_states: 100
+  max_run_minutes: 60
+  repeated_group_sample: 1
+  hover_budget_per_state: 10
+browser:
+  headless: true
+  viewport:
+    width: 1366
+    height: 900
+timing:
+  action_timeout_ms: 10000
+  settle_ms: 800
+safety:
+  blocked_destructive: 1

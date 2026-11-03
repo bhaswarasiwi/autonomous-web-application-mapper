@@ -1,0 +1,76 @@
+# ========================================================
+# APPMAP — .gitignore
+# ========================================================
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production & Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# SQLite Database, Crawl Sessions & Artifacts (AppMap Local Data)
+.appmap/
+*.db
+*.db-wal
+*.db-shm
+
+# Environment & Secret files (NEVER commit credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local Crawl & Export Artifacts
+report.html
+debug.md
+debug-*.md
+hasil.json
+results.json
+hasil-*.json
+ai-prompt/
+playwright-suite/
+playwright-suite.zip
+*.zip
+
+# Playwright Test Execution & Reports
+test-results/
+playwright-report/
+blob-report/
+
+# Code Coverage
+coverage/
+*.lcov
+
+# Temporary Scripts & Scratch Work
+scratch/
+
+# Log files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+pino.log
+
+# IDE & Editor Configuration
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# TypeScript Maps
+*.js.map
+*.d.ts.map
